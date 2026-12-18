@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NOVA MART – quality products, thoughtfully selected for everyday living." />
+  <title>NOVA MART – Discover Your Next Favourite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo" aria-label="NOVA MART home">NOVA<span>MART</span></a>
+
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="#home" class="nav__link is-active">Home</a>
+        <a href="#shop" class="nav__link">Shop</a>
+        <a href="#categories" class="nav__link">Categories</a>
+        <a href="#about" class="nav__link">About</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="searchToggle" type="button" aria-label="Search products" aria-expanded="false" aria-controls="searchbar">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        </button>
+        <button class="icon-btn" id="cartBtn" type="button" aria-label="Open shopping cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.6 8.2a2 2 0 0 1-2 1.6H8.2a2 2 0 0 1-2-1.6L4.4 3H2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>
+          <span class="cart-badge" id="cartCount" aria-live="polite">0</span>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="searchbar" id="searchbar" hidden>
+      <div class="container">
+        <form class="searchbar__form" id="searchForm" role="search">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input type="search" id="searchInput" placeholder="Search products by name…" autocomplete="off" aria-label="Search products by name" />
+          <button type="button" class="searchbar__clear" id="searchClear" aria-label="Clear search" hidden>✕</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="hero__eyebrow">New season · Free delivery over $150</p>
+        <h1 class="hero__title">Discover Your Next Favourite.</h1>
+        <p class="hero__sub">Explore quality products, thoughtfully selected for everyday living.</p>
+        <div class="hero__cta">
+          <a href="#shop" class="btn btn--light" id="shopNowBtn">Shop Now
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a href="#featured" class="btn btn--outline-light">Featured picks</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED ================= -->
+    <section class="section container" id="featured">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Hand-picked</p>
+          <h2>Featured Products</h2>
+        </div>
+      </div>
+      <div class="grid" id="featuredGrid"></div>
+    </section>
+
+    <!-- ================= CATEGORIES ================= -->
+    <section class="section container" id="categories">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Browse by interest</p>
+          <h2>Shop by Category</h2>
+        </div>
+      </div>
+      <div class="category-cards" id="categoryCards"></div>
+    </section>
+
+    <!-- ================= SHOP ================= -->
+    <section class="section container" id="shop">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The full collection</p>
+          <h2>All Products</h2>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="filterChips" role="group" aria-label="Filter by category"></div>
+        <label class="sort">
+          <span>Sort by</span>
+          <select id="sortSelect">
+            <option value="default">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+
+      <div class="empty" id="noResults" hidden>
+        <div class="empty__icon" aria-hidden="true">🔎</div>
+        <h3>No products found</h3>
+        <p>Try a different search term or choose another category.</p>
+        <button class="btn btn--primary" id="resetFilters" type="button">Show All Products</button>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="about" id="about">
+      <div class="container about__inner">
+        <div>
+          <p class="eyebrow eyebrow--light">Our story</p>
+          <h2>Thoughtfully selected. Beautifully simple.</h2>
+          <p>NOVA MART is a fictional premium store created for this demo. We imagine a shop where every product earns its place — well made, fairly priced and designed to last.</p>
+        </div>
+        <ul class="perks">
+          <li><span aria-hidden="true">🚚</span><div><strong>Free delivery</strong><small>On orders over $150</small></div></li>
+          <li><span aria-hidden="true">↩️</span><div><strong>Easy returns</strong><small>30-day hassle-free policy</small></div></li>
+          <li><span aria-hidden="true">🔒</span><div><strong>Secure checkout</strong><small>Preview only — no payments</small></div></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#home" class="logo logo--footer">NOVA<span>MART</span></a>
+      <p>© <span id="year"></span> NOVA MART. A fictional store for demonstration purposes.</p>
+    </div>
+  </footer>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-labelledby="cartTitle" role="dialog" aria-modal="true">
+    <div class="drawer__head">
+      <h2 id="cartTitle">Your Cart <span class="drawer__count" id="drawerCount">(0)</span></h2>
+      <button class="icon-btn" id="cartClose" type="button" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="drawer__body">
+      <ul class="cart-list" id="cartItems"></ul>
+
+      <div class="empty empty--cart" id="cartEmpty">
+        <svg viewBox="0 0 120 120" width="120" height="120" fill="none" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="#EDE9FE"></circle>
+          <path d="M34 40h8l7 32a4 4 0 0 0 4 3h26a4 4 0 0 0 4-3l5-22H46" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="56" cy="87" r="4" fill="#7C3AED"></circle><circle cx="78" cy="87" r="4" fill="#7C3AED"></circle>
+          <path d="M60 58h14" stroke="#A78BFA" stroke-width="4" stroke-linecap="round"></path>
+        </svg>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven't added anything yet.</p>
+        <button class="btn btn--primary" id="emptyShopBtn" type="button">Start Shopping</button>
+      </div>
+    </div>
+
+    <div class="drawer__foot" id="cartFooter">
+      <p class="delivery-note" id="deliveryNote"></p>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="subtotal">$0.00</dd></div>
+        <div><dt>Delivery</dt><dd id="delivery">$0.00</dd></div>
+        <div class="totals__final"><dt>Total</dt><dd id="total">$0.00</dd></div>
+      </dl>
+      <button class="btn btn--primary btn--block" id="checkoutBtn" type="button">Checkout</button>
+      <div class="drawer__secondary">
+        <button class="btn btn--ghost" id="continueBtn" type="button">Continue Shopping</button>
+        <button class="btn btn--danger-ghost" id="clearCartBtn" type="button">Clear Cart</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= CHECKOUT MODAL ================= -->
+  <div class="modal" id="checkoutModal" hidden role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog">
+      <button class="icon-btn modal__close" id="modalClose" type="button" aria-label="Close checkout" data-close-modal>✕</button>
+
+      <!-- Checkout view -->
+      <div id="checkoutView">
+        <h2 id="checkoutTitle">Checkout</h2>
+        <p class="modal__note">This is a frontend preview only. No payment is taken and no payment details are collected.</p>
+
+        <div class="modal__grid">
+          <section class="summary" aria-label="Order summary">
+            <h3>Order Summary</h3>
+            <ul class="summary__list" id="orderItems"></ul>
+            <dl class="totals">
+              <div><dt>Subtotal</dt><dd id="orderSubtotal">$0.00</dd></div>
+              <div><dt>Delivery</dt><dd id="orderDelivery">$0.00</dd></div>
+              <div class="totals__final"><dt>Total</dt><dd id="orderTotal">$0.00</dd></div>
+            </dl>
+          </section>
+
+          <form class="form" id="checkoutForm" novalidate>
+            <h3>Delivery Details</h3>
+            <div class="field">
+              <label for="custName">Full name</label>
+              <input type="text" id="custName" name="name" autocomplete="name" placeholder="Jane Doe" />
+              <p class="field__error" id="nameError" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="custEmail">Email</label>
+              <input type="email" id="custEmail" name="email" autocomplete="email" placeholder="jane@example.com" />
+              <p class="field__error" id="emailError" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="custAddress">Delivery address</label>
+              <textarea id="custAddress" name="address" rows="3" autocomplete="street-address" placeholder="House no., street, city, postcode"></textarea>
+              <p class="field__error" id="addressError" role="alert"></p>
+            </div>
+            <div class="form__actions">
+              <button type="button" class="btn btn--ghost" data-close-modal>Close</button>
+              <button type="submit" class="btn btn--primary" id="confirmBtn">Confirm Order</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Success view -->
+      <div class="success" id="successView" hidden>
+        <div class="success__check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"></path></svg>
+        </div>
+        <h2>Order confirmed!</h2>
+        <p id="successText"></p>
+        <p class="success__id">Order reference: <strong id="orderId">—</strong></p>
+        <button class="btn btn--primary" id="successClose" type="button">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOASTS ================= -->
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
